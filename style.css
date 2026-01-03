@@ -1,0 +1,111 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #000000;
+}
+
+.intro {
+    display: flex;
+    flex-direction: row;
+    min-height: 100vh;
+    background-color: black;
+}
+
+.intro-links, .intro-rechts {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+
+/* Schriftstyle*/
+#titel {
+    margin: 0;
+    font-size: clamp(2rem, 18vw, 6rem);
+    line-height: 1.3;
+    font-weight: 900;
+    background: linear-gradient(90deg, #ff00ff, #00ffff, #ff00ff, #00ffff);
+    background-size: 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: moveGradient 20s linear infinite;
+}
+@keyframes moveGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/*Bildstyle*/
+#bascettastern {
+    max-width: 80%;
+    height: auto;
+    object-fit: contain;
+}
+
+.banner {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    margin-top: 20px;
+    color: white;
+    text-align: center;
+    font-size: 1.5rem;
+    padding-bottom: 20px;
+}
+.bannerKlein {
+    font-size: 1rem;
+    margin-top: 10px;
+    color: rgb(209, 209, 209);
+    padding: 10px;
+    text-align: center;
+}
+.banner a {
+    color: rgb(209, 209, 209);
+    text-decoration: none;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+.grid-item {
+    position: relative;
+    display: flex;
+    background-color: #222;
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 1.2rem;
+    overflow: hidden;
+}
+.grid-item img {
+    display: block;
+    max-width: 60%;
+    height: 60%;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    transition: transform 1s ease;
+}
+
+
+/*Responsive Design*/
+@media (max-width: 1000px) {
+    .intro {
+        flex-direction: column;
+    }
+    .intro-links, .intro-rechts {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    #bascettastern {
+        max-width: 90%;
+    }
+}
